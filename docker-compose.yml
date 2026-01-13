@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  rest-api:
+    build:
+      context: ./RestApiDemo
+      dockerfile: Dockerfile
+    container_name: rest-api-demo
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    restart: unless-stopped
+
+  websocket:
+    build:
+      context: ./WebSocketDemo
+      dockerfile: Dockerfile
+    container_name: websocket-demo
+    ports:
+      - "5001:5001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    restart: unless-stopped
